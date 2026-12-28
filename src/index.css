@@ -12,3 +12,8 @@ body{background:#F6F0E4;color:#2B1D16;overflow-x:clip}
 h1.font-serif,h2.font-serif{font-family:FarmWide,FarmHead,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.95}
 h1.font-serif{font-size:clamp(4rem,17vw,8rem)}
 h2.font-serif{font-size:clamp(3rem,12vw,5.5rem)}
+
+/* Slow floating bounce on the hero pouch */
+#top>section:first-child img{animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@media(prefers-reduced-motion:reduce){#top>section:first-child img{animation:none}}
