@@ -5,3 +5,10 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:#F6F0E4;color:#2B1D16;overflow-x:clip}
 :focus-visible{outline:3px solid #D49A2A;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Condensed headings with wide O and D (Anybody, variable width) */
+@font-face{font-family:FarmHead;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.3.1/files/anybody-latin-standard-normal.woff2) format('woff2');font-weight:900;font-stretch:55%;font-display:swap}
+@font-face{font-family:FarmWide;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.3.1/files/anybody-latin-standard-normal.woff2) format('woff2');font-weight:900;font-stretch:130%;font-display:swap;unicode-range:U+44,U+4F,U+64,U+6F}
+h1.font-serif,h2.font-serif{font-family:FarmWide,FarmHead,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.95}
+h1.font-serif{font-size:clamp(4rem,17vw,8rem)}
+h2.font-serif{font-size:clamp(3rem,12vw,5.5rem)}
