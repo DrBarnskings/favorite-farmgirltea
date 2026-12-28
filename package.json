@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "mkdir -p public/images && cp logo.webp pouch.webp public/images/",
     "dev": "vite",
+    "prebuild": "mkdir -p public/images && cp logo.webp pouch.webp public/images/",
     "build": "vite build",
     "preview": "vite preview"
   },
