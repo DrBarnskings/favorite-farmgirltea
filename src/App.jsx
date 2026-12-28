@@ -32,10 +32,10 @@ return <svg viewBox="0 0 400 350" className="w-full h-[44vh] max-h-[430px]" role
 <path d="M190 110L212 102H292V205Q292 222 272 222H230Q210 222 210 205V128Z" fill="none" stroke="#2B1D16" strokeWidth="4"/><rect x="220" y="90" width="64" height="12" rx="4" fill="#245E2B"/></g>
 <g opacity={hot} fill="none" stroke="#a8998a" strokeWidth="6" strokeLinecap="round">{[145,208,230].map((x,i)=><motion.path key={x} d={`M${x} 232q-16 -18 0 -36t0 -36`} animate={still?{}:{y:[8,-28],opacity:[0,.9,0]}} transition={{duration:2.6,repeat:Infinity,delay:i*.7}}/>)}</g></svg>}
 
-function Botanicals(){const r=useRef(),still=useReducedMotion();const {scrollYProgress}=useScroll({target:r,offset:['start start','end end']});const [p,setP]=useState(0);useMotionValueEvent(scrollYProgress,'change',setP);const [on,set]=useState(0);
+function Botanicals(){const r=useRef(),still=useReducedMotion();const {scrollYProgress}=useScroll({target:r,offset:['start start','end end']});const [p,setP]=useState(0);const [on,set]=useState(0);useMotionValueEvent(scrollYProgress,'change',v=>{setP(v);if(!still)set(Math.min(3,Math.floor(v*4)))});
 return <section id="blends" ref={r} className={still?'py-16':'h-[220vh]'}><div className={(still?'':'sticky top-0 h-screen pt-16 ')+'flex flex-col justify-center px-4 max-w-3xl mx-auto'}>
 <h2 className={h2+' text-center'}>Pure nature, unveiled</h2><Pour p={still?.75:p} still={still}/>
-<div className="grid grid-cols-2 md:grid-cols-4 gap-2">{bot.map(([n,t,I],i)=><button key={n} aria-pressed={on===i} onClick={()=>set(i)} className={'flex items-center gap-2 text-left rounded-xl border p-2 text-sm font-bold '+(on===i?'bg-[#245E2B] text-white border-[#245E2B]':'bg-[#EAE1D1] border-[#D49A2A]')}><I size={18}/>{n}</button>)}</div>
+<div className="grid grid-cols-2 md:grid-cols-4 gap-2">{bot.map(([n,t,I],i)=><button key={n} aria-pressed={on===i} onClick={()=>set(i)} className={'flex items-center gap-2 text-left rounded-xl border p-2 text-sm font-bold transition-colors duration-300 '+(on===i?'bg-[#245E2B] text-white border-[#245E2B]':'bg-[#EAE1D1] border-[#D49A2A]')}><I size={18}/>{n}</button>)}</div>
 <p aria-live="polite" className="mt-3 text-center font-serif text-lg">{bot[on][1]}</p></div></section>}
 
 const rit=[['Morning Reset','5 min steep','A bright, light cup to start the day.',Sun],['Midday Calm','7 min steep','Pause between tasks with a rounder brew.',Coffee],['Evening Unwind','10 min steep','A deep, warming cup to close the day.',Moon]];
